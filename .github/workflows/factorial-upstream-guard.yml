@@ -1,0 +1,38 @@
+name: Factorial upstream guard
+
+# This repository is the official MeshAgent plus our patch. This check fails when anything else
+# differs from the official release named in .github/factorial/upstream.json. See FACTORIAL.md.
+on:
+  push:
+    branches: [factorial]
+  pull_request:
+    branches: [factorial]
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  only-our-patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Only our patch differs from the official release
+        run: .github/factorial/guard.sh patch
+  upstream-news:
+    # Weekly and by hand only: a new official release is not the fault of a push.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: No newer official release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/factorial/guard.sh news
