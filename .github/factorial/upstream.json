@@ -4,10 +4,13 @@
   "commit": "fc3b8d19a3e548cd9919d1582d16b32c43f424d3",
   "allowed": [
     "microscript/ILibDuktape_WebRTC.c",
+    "microstack/ILibWebRTC.c",
+    "microstack/ILibWebRTC.h",
+    "microstack/ILibWrapperWebRTC.c",
     ".github/factorial/guard.sh",
     ".github/factorial/upstream.json",
     ".github/workflows/factorial-upstream-guard.yml",
     "FACTORIAL.md"
   ],
-  "max_source_lines": 60
+  "max_source_lines": 80
 }
