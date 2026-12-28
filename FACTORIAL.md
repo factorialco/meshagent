@@ -9,11 +9,14 @@ the agent restarted), forget a pending query when its connection closes (it used
 use a certificate browsers accept (Chrome rejects the agent's root certificate, so WebRTC never
 connected on Linux and macOS, not even on one network).
 
-- `factorial` is the branch we build from. `master` mirrors the official one.
+- `main` is the official release plus our patch, and the branch we build from. It is protected: changes go
+  through a pull request with the guard and the builds green. `master` is only a copy of the official one.
 - **The guard** (`factorial-upstream-guard.yml`) fails when anything but the allowed files differs
   from the official release. Every Monday it also fails when a newer official release exists.
-- **Move to a newer release:** rebase `factorial` onto its tag, then update `tag` and `commit` in
-  `upstream.json`.
+- **Move to a newer release:** in a branch, merge its tag and update `tag` and `commit` in
+  `upstream.json`. Merge that pull request with a merge commit, never squash (allow merge commits in the
+  repository settings for it; they are off): the guard checks that `main`
+  is built on the official tag.
 - **Go back to the official agent:** nothing to do here. Pin the official release again in
   `factorial-it/remote/agents/manifest.json` of factorialco/factorial.
 - **End state:** upstream takes the change (Ylianst/MeshAgent issue 324) and this repository goes away.

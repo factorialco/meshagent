@@ -4,9 +4,9 @@ name: Factorial upstream guard
 # differs from the official release named in .github/factorial/upstream.json. See FACTORIAL.md.
 on:
   push:
-    branches: [factorial]
+    branches: [main]
   pull_request:
-    branches: [factorial]
+    branches: [main]
   schedule:
     - cron: '0 7 * * 1'
   workflow_dispatch:
