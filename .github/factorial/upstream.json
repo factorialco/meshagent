@@ -1,0 +1,15 @@
+{
+  "repository": "MeshCentral-org/MeshAgent",
+  "tag": "testing-sep2026",
+  "allowed": [
+    "microscript/ILibDuktape_WebRTC.c",
+    "microstack/ILibWebRTC.c",
+    "microstack/ILibWebRTC.h",
+    "microstack/ILibWrapperWebRTC.c",
+    ".github/factorial/guard.sh",
+    ".github/factorial/upstream.json",
+    ".github/workflows/factorial-upstream-guard.yml",
+    "FACTORIAL.md"
+  ],
+  "max_source_lines": 80
+}
