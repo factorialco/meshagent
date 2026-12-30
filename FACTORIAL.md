@@ -3,16 +3,16 @@
 The official [MeshAgent](https://github.com/MeshCentral-org/MeshAgent) plus one feature: scripts can give a WebRTC connection its STUN
 servers (`setStunServers`, in `microscript/ILibDuktape_WebRTC.c`). Without it an agent only offers
 its private address, so a browser on another network can never reach it directly. Using STUN also
-needed four fixes in `microstack/`: use the IPv4 address of a STUN server whose name also has an IPv6
+needed fixes in `microstack/`: use the IPv4 address of a STUN server whose name also has an IPv6
 one (the request was silently dropped), ask again for each connection (the first answer was kept until
-the agent restarted), forget a pending query when its connection closes (it used freed memory), and
+the agent restarted), forget a pending query when its connection closes or the module goes away (it used freed memory), and
 use a certificate browsers accept (Chrome rejects the agent's root certificate, so WebRTC never
 connected on Linux and macOS, not even on one network).
 
 - `master` is the only branch: official `master` plus our patch. It is protected: changes go through a
   pull request with the guard and the builds green.
 - **What devices run** is the release pinned in `factorial-it/remote/agents/manifest.json` of
-  factorialco/factorial, not this branch. `1.0.1-testing-sep2026` is the official `testing-sep2026`
+  factorialco/factorial, not this branch. `1.0.2-testing-sep2026` is the official `testing-sep2026`
   plus the same patch.
 - **The guard** (`factorial-upstream-guard.yml`) fails when anything but the allowed files differs
   from the official code. Every Monday it also fails when there is an official release newer than
