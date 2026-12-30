@@ -4,9 +4,9 @@ The official [MeshAgent](https://github.com/Ylianst/MeshAgent) release named in
 `.github/factorial/upstream.json`, plus one feature: scripts can give a WebRTC connection its STUN
 servers (`setStunServers`, in `microscript/ILibDuktape_WebRTC.c`). Without it an agent only offers
 its private address, so a browser on another network can never reach it directly. Using STUN also
-needed four fixes in `microstack/`: use the IPv4 address of a STUN server whose name also has an IPv6
+needed fixes in `microstack/`: use the IPv4 address of a STUN server whose name also has an IPv6
 one (the request was silently dropped), ask again for each connection (the first answer was kept until
-the agent restarted), forget a pending query when its connection closes (it used freed memory), and
+the agent restarted), forget a pending query when its connection closes or the module goes away (it used freed memory), and
 use a certificate browsers accept (Chrome rejects the agent's root certificate, so WebRTC never
 connected on Linux and macOS, not even on one network).
 
