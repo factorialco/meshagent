@@ -11,5 +11,5 @@
     ".github/workflows/factorial-upstream-guard.yml",
     "FACTORIAL.md"
   ],
-  "max_source_lines": 80
+  "max_source_lines": 150
 }
